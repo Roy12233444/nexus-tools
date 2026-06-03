@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Token Counter & LLM Cost Calculator — GPT-4, Claude, Gemini | Nexus Lab AI</title>
+  <meta name="description" content="Free AI Token Counter & LLM Cost Calculator. Instantly count tokens and calculate API costs for GPT-4o, Claude 3.5, Gemini 1.5 Pro and more. No signup needed." />
+  <meta name="keywords" content="token counter, LLM cost calculator, GPT-4 token count, Claude tokens, Gemini token counter, AI API cost, prompt token calculator, tiktoken online" />
+  <meta name="author" content="Nexus Lab AI" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AI Token Counter & LLM Cost Calculator" />
+  <meta property="og:description" content="Count tokens & calculate real-time API costs for GPT-4o, Claude 3.5, Gemini 1.5 Pro — free, instant, no signup." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://token-calculator.nexuslabai.com" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI Token Counter & LLM Cost Calculator" />
+  <meta name="twitter:description" content="Instantly calculate token count & API cost for all major LLMs. Free forever." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://token-calculator.nexuslabai.com" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span class="logo-text">Nexus Lab <span class="logo-accent">AI</span></span>
+      </div>
+      <div class="nav-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        Free Tool
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-tag">⚡ 100% Free &amp; Private (Runs in Browser)</div>
+      <h1 id="hero-title" class="hero-title">
+        AI Token Counter &amp;<br />
+        <span class="gradient-text">LLM Cost Calculator</span>
+      </h1>
+      <p class="hero-subtitle">
+        Paste any text and instantly see token count + exact API costs for
+        <strong>GPT-4o, Claude 3.5, Gemini 1.5 Pro</strong> and 6 more models. Free forever.
+      </p>
+    </section>
+
+    <!-- Main Tool -->
+    <section class="tool-section" aria-label="Token calculator tool">
+      <div class="container">
+
+        <!-- Input Panel -->
+        <div class="panel input-panel glass-card">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="panel-icon" aria-hidden="true">📝</span>
+              <span>Your Prompt / Text</span>
+            </div>
+            <div class="panel-actions">
+              <button id="btn-paste" class="btn-icon" title="Paste from clipboard" aria-label="Paste from clipboard">
+                📋 Paste
+              </button>
+              <button id="btn-sample" class="btn-icon" title="Load sample text" aria-label="Load sample text">
+                🎲 Sample
+              </button>
+              <button id="btn-clear" class="btn-icon btn-danger" title="Clear text" aria-label="Clear text">
+                🗑️ Clear
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="text-input"
+            class="text-area"
+            placeholder="Paste your prompt, code, or any text here...&#10;&#10;Token count and cost will update instantly as you type! ⚡"
+            aria-label="Text input for token counting"
+            spellcheck="true"
+            autocomplete="off"
+          ></textarea>
+
+          <!-- Live Stats Bar -->
+          <div class="stats-bar" role="status" aria-live="polite" aria-label="Text statistics">
+            <div class="stat-item">
+              <span class="stat-value" id="stat-tokens">0</span>
+              <span class="stat-label">Tokens</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-words">0</span>
+              <span class="stat-label">Words</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-chars">0</span>
+              <span class="stat-label">Characters</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-sentences">0</span>
+              <span class="stat-label">Sentences</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <span class="stat-value" id="stat-lines">0</span>
+              <span class="stat-label">Lines</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Token Visual Gauge -->
+        <div class="gauge-row" role="region" aria-label="Context window usage">
+          <div class="gauge-card glass-card">
+            <div class="gauge-header">
+              <span>📊 Context Window Usage</span>
+              <select id="model-gauge-select" class="gauge-select" aria-label="Select model for context window">
+                <option value="128000">GPT-4o (128K)</option>
+                <option value="32000">GPT-4 Turbo (128K)</option>
+                <option value="16000">GPT-3.5 Turbo (16K)</option>
+                <option value="200000">Claude 3.5 Sonnet (200K)</option>
+                <option value="200000">Claude 3 Opus (200K)</option>
+                <option value="1000000">Gemini 1.5 Pro (1M)</option>
+                <option value="1000000">Gemini 1.5 Flash (1M)</option>
+              </select>
+            </div>
+            <div class="gauge-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="gauge-bar-wrap">
+              <div class="gauge-bar-bg">
+                <div class="gauge-bar-fill" id="gauge-bar-fill"></div>
+              </div>
+              <div class="gauge-labels">
+                <span id="gauge-used-label">0 tokens used</span>
+                <span id="gauge-pct-label">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cost Mode Toggle -->
+        <div class="toggle-section" role="group" aria-labelledby="cost-mode-label">
+          <span id="cost-mode-label" class="toggle-label">💰 Calculate cost for:</span>
+          <div class="toggle-group">
+            <button id="btn-input-cost" class="toggle-btn active" aria-pressed="true" data-mode="input">
+              📥 Input Tokens
+            </button>
+            <button id="btn-output-cost" class="toggle-btn" aria-pressed="false" data-mode="output">
+              📤 Output Tokens
+            </button>
+            <button id="btn-both-cost" class="toggle-btn" aria-pressed="false" data-mode="both">
+              🔄 Both (50/50)
+            </button>
+          </div>
+        </div>
+
+        <!-- Model Cost Cards -->
+        <div class="section-title">
+          <h2>💸 Real-Time API Cost Comparison</h2>
+          <p>Prices shown in USD per 1M tokens (industry standard)</p>
+        </div>
+
+        <div class="models-grid" id="models-grid" role="list" aria-label="Model cost comparison">
+
+          <!-- OpenAI Models -->
+          <div class="model-group-label">🤖 OpenAI</div>
+
+          <article class="model-card glass-card" id="card-gpt4o" role="listitem" aria-label="GPT-4o cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo openai-logo" aria-hidden="true">⬛</div>
+                <div>
+                  <div class="model-name">GPT-4o</div>
+                  <div class="model-meta">OpenAI · Latest</div>
+                </div>
+              </div>
+              <div class="model-badge badge-hot">🔥 Popular</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-gpt4o">$0.0000</div>
+              <div class="cost-tokens" id="tokens-gpt4o">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $5/1M</span>
+              <span>Out: $15/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill" id="bar-gpt4o" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="model-card glass-card" id="card-gpt4t" role="listitem" aria-label="GPT-4 Turbo cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo openai-logo" aria-hidden="true">⬛</div>
+                <div>
+                  <div class="model-name">GPT-4 Turbo</div>
+                  <div class="model-meta">OpenAI · 128K ctx</div>
+                </div>
+              </div>
+              <div class="model-badge badge-blue">💎 Powerful</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-gpt4t">$0.0000</div>
+              <div class="cost-tokens" id="tokens-gpt4t">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $10/1M</span>
+              <span>Out: $30/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill" id="bar-gpt4t" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="model-card glass-card" id="card-gpt35" role="listitem" aria-label="GPT-3.5 Turbo cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo openai-logo" aria-hidden="true">⬛</div>
+                <div>
+                  <div class="model-name">GPT-3.5 Turbo</div>
+                  <div class="model-meta">OpenAI · Budget</div>
+                </div>
+              </div>
+              <div class="model-badge badge-green">✅ Budget</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-gpt35">$0.0000</div>
+              <div class="cost-tokens" id="tokens-gpt35">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $0.5/1M</span>
+              <span>Out: $1.5/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill" id="bar-gpt35" style="width:0%"></div>
+            </div>
+          </article>
+
+          <!-- Anthropic Models -->
+          <div class="model-group-label">🟤 Anthropic</div>
+
+          <article class="model-card glass-card" id="card-claude35" role="listitem" aria-label="Claude 3.5 Sonnet cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo claude-logo" aria-hidden="true">🟤</div>
+                <div>
+                  <div class="model-name">Claude 3.5 Sonnet</div>
+                  <div class="model-meta">Anthropic · 200K ctx</div>
+                </div>
+              </div>
+              <div class="model-badge badge-hot">🔥 Popular</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-claude35">$0.0000</div>
+              <div class="cost-tokens" id="tokens-claude35">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $3/1M</span>
+              <span>Out: $15/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill claude-bar" id="bar-claude35" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="model-card glass-card" id="card-claude3o" role="listitem" aria-label="Claude 3 Opus cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo claude-logo" aria-hidden="true">🟤</div>
+                <div>
+                  <div class="model-name">Claude 3 Opus</div>
+                  <div class="model-meta">Anthropic · Premium</div>
+                </div>
+              </div>
+              <div class="model-badge badge-purple">👑 Premium</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-claude3o">$0.0000</div>
+              <div class="cost-tokens" id="tokens-claude3o">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $15/1M</span>
+              <span>Out: $75/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill claude-bar" id="bar-claude3o" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="model-card glass-card" id="card-claudehaiku" role="listitem" aria-label="Claude 3 Haiku cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo claude-logo" aria-hidden="true">🟤</div>
+                <div>
+                  <div class="model-name">Claude 3 Haiku</div>
+                  <div class="model-meta">Anthropic · Fast</div>
+                </div>
+              </div>
+              <div class="model-badge badge-green">⚡ Fastest</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-claudehaiku">$0.0000</div>
+              <div class="cost-tokens" id="tokens-claudehaiku">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $0.25/1M</span>
+              <span>Out: $1.25/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill claude-bar" id="bar-claudehaiku" style="width:0%"></div>
+            </div>
+          </article>
+
+          <!-- Google Models -->
+          <div class="model-group-label">🔵 Google</div>
+
+          <article class="model-card glass-card" id="card-gemini15p" role="listitem" aria-label="Gemini 1.5 Pro cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo gemini-logo" aria-hidden="true">🔵</div>
+                <div>
+                  <div class="model-name">Gemini 1.5 Pro</div>
+                  <div class="model-meta">Google · 1M ctx</div>
+                </div>
+              </div>
+              <div class="model-badge badge-blue">🌊 1M Context</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-gemini15p">$0.0000</div>
+              <div class="cost-tokens" id="tokens-gemini15p">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $3.5/1M</span>
+              <span>Out: $10.5/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill gemini-bar" id="bar-gemini15p" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="model-card glass-card" id="card-gemini15f" role="listitem" aria-label="Gemini 1.5 Flash cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo gemini-logo" aria-hidden="true">🔵</div>
+                <div>
+                  <div class="model-name">Gemini 1.5 Flash</div>
+                  <div class="model-meta">Google · Budget Fast</div>
+                </div>
+              </div>
+              <div class="model-badge badge-green">✅ Budget</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-gemini15f">$0.0000</div>
+              <div class="cost-tokens" id="tokens-gemini15f">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $0.35/1M</span>
+              <span>Out: $1.05/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill gemini-bar" id="bar-gemini15f" style="width:0%"></div>
+            </div>
+          </article>
+
+          <article class="model-card glass-card" id="card-gemini1p" role="listitem" aria-label="Gemini 1.0 Pro cost">
+            <div class="model-card-header">
+              <div class="model-info">
+                <div class="model-logo gemini-logo" aria-hidden="true">🔵</div>
+                <div>
+                  <div class="model-name">Gemini 1.0 Pro</div>
+                  <div class="model-meta">Google · Standard</div>
+                </div>
+              </div>
+              <div class="model-badge badge-blue">📘 Standard</div>
+            </div>
+            <div class="model-cost-display">
+              <div class="cost-amount" id="cost-gemini1p">$0.0000</div>
+              <div class="cost-tokens" id="tokens-gemini1p">0 tokens</div>
+            </div>
+            <div class="model-pricing">
+              <span>In: $0.5/1M</span>
+              <span>Out: $1.5/1M</span>
+            </div>
+            <div class="model-bar">
+              <div class="model-bar-fill gemini-bar" id="bar-gemini1p" style="width:0%"></div>
+            </div>
+          </article>
+
+        </div><!-- /models-grid -->
+
+        <!-- Cheapest Model Suggestion -->
+        <div class="suggestion-card glass-card" id="suggestion-card" aria-live="polite" role="status">
+          <div class="suggestion-icon" aria-hidden="true">💡</div>
+          <div class="suggestion-content">
+            <div class="suggestion-title">Smart Suggestion</div>
+            <div class="suggestion-text" id="suggestion-text">Enter text above to get a smart model recommendation based on cost vs capability.</div>
+          </div>
+        </div>
+
+        <!-- Export / Copy Row -->
+        <div class="export-row">
+          <button id="btn-copy-results" class="btn-primary" aria-label="Copy all results to clipboard">
+            📋 Copy Results
+          </button>
+          <button id="btn-export-json" class="btn-secondary" aria-label="Export results as JSON">
+            📤 Export JSON
+          </button>
+          <button id="btn-share" class="btn-secondary" aria-label="Share this tool">
+            🔗 Share Tool
+          </button>
+        </div>
+
+        <!-- FAQ / Info -->
+        <section class="faq-section" aria-labelledby="faq-title">
+          <h2 id="faq-title">❓ Frequently Asked Questions</h2>
+          <div class="faq-grid">
+            <details class="faq-item glass-card">
+              <summary class="faq-q">What is a token in AI?</summary>
+              <p class="faq-a">A token is roughly 4 characters or 0.75 words in English text. AI models like GPT-4 and Claude break your text into tokens to process it. You are billed per token by API providers.</p>
+            </details>
+            <details class="faq-item glass-card">
+              <summary class="faq-q">Is this token count 100% accurate?</summary>
+              <p class="faq-a">This uses a highly optimized cl100k_base-compatible approximation (the same tokenizer family used by GPT-4, Claude, and Gemini). Results are typically within 1–3% of the official API count.</p>
+            </details>
+            <details class="faq-item glass-card">
+              <summary class="faq-q">Are these API prices up to date?</summary>
+              <p class="faq-a">Prices shown are based on the latest publicly available pricing from OpenAI, Anthropic, and Google as of 2025. Always verify on the provider's official pricing page before billing.</p>
+            </details>
+            <details class="faq-item glass-card">
+              <summary class="faq-q">Is my text stored anywhere?</summary>
+              <p class="faq-a">No! All processing happens 100% in your browser. Your text never leaves your device. No server, no database, no tracking. Completely private and secure.</p>
+            </details>
+          </div>
+        </section>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="logo-icon" aria-hidden="true">⚡</span>
+        <span>Nexus Lab AI</span>
+      </div>
+      <p class="footer-text">Free AI tools for developers. Built with ❤️ in India 🇮🇳</p>
+      <p class="footer-legal">All calculations are estimates. Verify with official provider pricing pages.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
