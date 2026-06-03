@@ -2,6 +2,7 @@
 > **Inspired by:** CompileFuture YouTube — *"0 Jobs to ₹4L/Month: The AI Business That Changed My Life"*
 > **Created by:** Founder, Nexus Lab AI
 > **Date:** 2026-06-03
+> **Target Domain Options (Available .com):** `nexuslabtools.com` or `nexusmicrotools.com`
 
 ---
 
